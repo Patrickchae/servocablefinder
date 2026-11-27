@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ServoCableFind | Delta & Inovance SV670</title>
+<title>SEJU FA Product Finder</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--line:#d6dce5;--txt:#182230;--muted:#667085;--ok:#067647;--warn:#b54708;--bad:#b42318;--blue:#175cd3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Malgun Gothic",sans-serif;color:var(--txt)}
@@ -19,11 +19,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px;borde
 .badge{display:inline-block;background:#eef4ff;color:#3538cd;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .note{font-size:13px;color:var(--muted);line-height:1.65}
 @media(max-width:760px){.grid,.results{grid-template-columns:1fr}}
-</style>
+[hidden]{display:none!important}.pf-tabs{display:flex;gap:8px;margin:18px 0}.pf-tabs button,#vfCopy{padding:12px 18px;border:1px solid var(--line);border-radius:8px;background:white;cursor:pointer;font-weight:bold}.pf-tabs button[aria-selected=true]{background:var(--blue);color:white}.vf-dims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.vf-dims div{background:#f8fafc;padding:15px;border-radius:8px;text-align:center}.vf-dims strong{display:block;font-size:24px;color:var(--ok)}#vfQuery{width:100%;padding:11px;border:1px solid #cfd6df;border-radius:8px;font-size:14px}#vfDrawing svg{display:block;width:100%;max-width:560px;margin:auto}#vfCopied{padding:8px}@media(max-width:500px){.vf-dims strong{font-size:17px}.pf-tabs button{flex:1;padding:10px 5px}th{width:auto}}</style>
 </head>
 <body>
 <div class="wrap">
-<h1>ServoCableFind <span class="badge">Delta + Inovance SV670</span></h1>
+<h1>SEJU FA Product Finder</h1><div class="sub">산업자동화 제품 선정 및 기술정보 검색</div><nav class="pf-tabs" aria-label="제품 기능"><button id="pfServoTab" aria-selected="true">서보 케이블 선정</button><button id="pfVfdTab" aria-selected="false">인버터 외형치수</button></nav><section id="pfServo">
 <div class="sub">
 Delta 및 Inovance SV670 케이블 선정 · 제조사별 공식 자료 기준<br>
 모터 모델 DB를 실제 세대별 표기 방식으로 다시 구성했습니다.
@@ -97,7 +97,8 @@ A3 드라이브는 첨부 ASDA-A3 한글 매뉴얼 B-32~B-40의 조합표를 기
 <tr><th>모터 사양</th><td id="ivSpec">-</td></tr>
 <tr><th>선정 근거</th><td id="ivBasis">-</td></tr>
 </table></div>
-</div><!-- /inovancePanel -->
+</div><!-- /inovancePanel --></section>
+<section id="pfVfd" hidden><div class="card"><div class="grid"><div><label for="vfBrand">제조사</label><select id="vfBrand"><option>Delta</option><option>Inovance</option><option>LS ELECTRIC</option></select></div><div><label for="vfSeries">시리즈</label><select id="vfSeries"></select></div><div><label for="vfModel">모델 선택</label><select id="vfModel"></select></div><div><label for="vfQuery">모델명 검색</label><input id="vfQuery" placeholder="모델명 일부 입력"></div></div></div><div class="card"><div id="vfStatus" class="status" aria-live="polite"></div><div id="vfResult" hidden><div class="vf-dims" id="vfDims"></div><div id="vfDrawing"></div><p class="note">개략 도식: 실제 제품 외관 및 설치 홀 형상은 공식 도면을 참조하십시오.</p><table id="vfDetails"></table><p><a id="vfSource" target="_blank" rel="noopener">공식 매뉴얼 (Chapter 2)</a></p><button id="vfCopy">치수 복사</button><span id="vfCopied" aria-live="polite"></span></div></div></section></div><!-- /wrap -->
 <script>
 const DRIVES={
  A2:[["ASD-A2-0121",100],["ASD-A2-0221",200],["ASD-A2-0421",400],["ASD-A2-0721",750],["ASD-A2-1021",1000],["ASD-A2-1521",1500],["ASD-A2-2023",2000],["ASD-A2-3023",3000]],
@@ -497,4 +498,5 @@ $("connType").addEventListener("change",refreshMotor);
 ["drive","motor","len","flex","brake","encType"].forEach(id=>$(id).addEventListener("change",calc));
 </script>
 <script src="inovance.js"></script>
+<script src="inverter-data.js"></script><script src="inverter.js"></script>
 </body></html>
