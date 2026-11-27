@@ -598,6 +598,276 @@ window.VFD_DATA = [
     "section": "2-4"
   },
   {
+    "model": "VFD33AMS23ANSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD33AMS23ENSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD49AMS23ANSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD49AMS23ENSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD25AMS43ANSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD25AMS43ENSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD32AMS43ANSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD32AMS43ENSAA",
+    "frame": "E1",
+    "dimensions": [
+      130,
+      250,
+      185,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD25AMS43AFSAA",
+    "frame": "E2",
+    "dimensions": [
+      130,
+      250,
+      219,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD32AMS43AFSAA",
+    "frame": "E2",
+    "dimensions": [
+      130,
+      250,
+      219,
+      115,
+      236.8,
+      5.5
+    ],
+    "section": "2-5",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD65AMS23ANSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD65AMS23ENSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD38AMS43ANSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD38AMS43ENSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD45AMS43ANSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD45AMS43ENSAA",
+    "frame": "F1",
+    "dimensions": [
+      175,
+      300,
+      192,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD38AMS43AFSAA",
+    "frame": "F2",
+    "dimensions": [
+      175,
+      300,
+      244,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
+    "model": "VFD45AMS43AFSAA",
+    "frame": "F2",
+    "dimensions": [
+      175,
+      300,
+      244,
+      154,
+      279.5,
+      8.4
+    ],
+    "section": "2-6",
+    "source": "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20221214.pdf",
+    "sourceLabel": "MS300 User Manual 2022-12-14"
+  },
+  {
     "model": "VFD0A8ME11ANNAA",
     "frame": "A1",
     "dimensions": [
