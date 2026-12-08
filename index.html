@@ -76,6 +76,7 @@ A3 드라이브는 첨부 ASDA-A3 한글 매뉴얼 B-32~B-40의 조합표를 기
 
 
 
+<div class="card" id="deltaRegen" aria-live="polite"></div>
 </div><!-- /deltaPanel -->
 <div id="inovancePanel" style="display:none">
 <div class="card"><div class="grid">
@@ -97,6 +98,7 @@ A3 드라이브는 첨부 ASDA-A3 한글 매뉴얼 B-32~B-40의 조합표를 기
 <tr><th>모터 사양</th><td id="ivSpec">-</td></tr>
 <tr><th>선정 근거</th><td id="ivBasis">-</td></tr>
 </table></div>
+<div class="card" id="ivRegen" aria-live="polite"></div>
 </div><!-- /inovancePanel --></section>
 <section id="pfVfd" hidden><div class="card"><div class="grid"><div><label for="vfBrand">제조사</label><select id="vfBrand"><option>Delta</option><option>Inovance</option><option>LS ELECTRIC</option></select></div><div><label for="vfSeries">시리즈</label><select id="vfSeries"></select></div><div><label for="vfModel">모델 선택</label><select id="vfModel"></select></div><div><label for="vfQuery">모델명 검색</label><input id="vfQuery" placeholder="모델명 일부 입력"></div></div></div><div class="card"><div id="vfStatus" class="status" aria-live="polite"></div><div id="vfResult" hidden><div class="vf-dims" id="vfDims"></div><div id="vfDrawing"></div><p class="note">개략 도식: 실제 제품 외관 및 설치 홀 형상은 공식 도면을 참조하십시오.</p><table id="vfDetails"></table><p><a id="vfSource" target="_blank" rel="noopener">공식 매뉴얼 (Chapter 2)</a></p><button id="vfCopy">치수 복사</button><span id="vfCopied" aria-live="polite"></span></div></div></section><section id="pfReplace" hidden><div class="card"><h2>기존 사용 인버터</h2><div class="grid"><div><label for="rpBrand">제조사</label><select id="rpBrand"><option>Inovance</option><option>LS ELECTRIC</option></select></div><div><label for="rpSeries">시리즈</label><select id="rpSeries"></select></div><div><label for="rpQuery">모델명 검색</label><input id="rpQuery" placeholder="모델명 일부 입력"></div><div><label for="rpModel">기존 모델</label><select id="rpModel"></select></div><div><label for="rpPower">모터 용량 (kW)</label><input id="rpPower" type="number" min="0.01" step="any"></div><div><label for="rpSupply">실제 입력 전원</label><select id="rpSupply"><option value="200-1">200~240V 단상</option><option value="200-3">200~240V 3상</option><option value="400-3">380~480V 3상</option></select></div></div><p class="note">기존 모델의 등록 사양을 자동 입력합니다. 실제 모터 명판과 현장 전원에 맞게 변경할 수 있습니다.</p></div><div class="card"><h2>Delta 대체 후보</h2><div class="grid"><div><label for="rpTargetSeries">Delta 시리즈</label><select id="rpTargetSeries"></select></div><div><label for="rpTarget">대체 모델</label><select id="rpTarget"></select></div></div><p id="rpStatus" class="status" aria-live="polite"></p><p class="note">전압 등급·입력 상수·모터 kW가 같은 등록 후보만 표시합니다. 부하 등급, 정격 전류, 전압 허용범위, 제동 및 통신 옵션을 별도 확인해야 합니다.</p></div><div class="card" id="rpComparison" hidden><h2>외형 및 취부 비교</h2><div class="rp-table"><table id="rpDims"></table></div><p id="rpFit" class="status"></p><h2>주회로 및 제어 단자대 비교</h2><div class="rp-table"><table id="rpTerm"></table></div><p class="note">단자명은 시리즈 대표 사양이며 프레임·I/O 옵션별 차이가 있습니다. 배선 호환을 보증하지 않습니다. 단자 나사, 허용 전선 및 체결 토크는 개별 모델 매뉴얼 확인 필요.</p><div id="rpSources"></div></div></section></div><!-- /wrap -->
 <script>
@@ -499,4 +501,5 @@ $("connType").addEventListener("change",refreshMotor);
 </script>
 <script src="inovance.js"></script>
 <script src="inverter-data.js"></script><script src="inverter.js"></script><script src="replacement.js"></script>
+<script src="regen-data.js"></script><script src="regen.js"></script>
 </body></html>
