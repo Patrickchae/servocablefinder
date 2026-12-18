@@ -109,6 +109,14 @@ const DRIVES={
  B3:[["ASD-B3-0121",100],["ASD-B3-0221",200],["ASD-B3-0421",400],["ASD-B3-0721",750],["ASD-B3-1021",1000],["ASD-B3-1521",1500],["ASD-B3-2023",2000],["ASD-B3-3023",3000]]
 };
 
+
+const A3_HIGH_DRIVES=[["4523",4500],["5523",5500],["7523",7500],["1B23",11000],["1F23",15000],["3043",3000],["4543",4500],["5543",5500],["6543",6500],["7543",7500],["1B43",11000],["1F43",15000]];
+const B3_HIGH_DRIVES=[["3043",3000],["4043",4000],["4543",4500],["5543",5500],["7543",7500],["8043",8000]];
+for(const [series,rows] of [["A3",A3_HIGH_DRIVES],["B3",B3_HIGH_DRIVES]]) {
+ DRIVES[series].push(...rows.map(([code,w])=>["ASD-"+series+"-"+code,w]));
+ DRIVES[series].sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]));
+}
+
 const MOTORS={
  A2:[
   ["ECMA-C10401",100,"F40"],["ECMA-C10602",200,"F60"],["ECMA-C10604",400,"F60"],["ECMA-C10804",400,"F80"],["ECMA-C10807",750,"F80"],
@@ -126,9 +134,38 @@ const MOTORS={
  ],
  B3:[
   ["ECM-B3L-C20401",100,"F40"],["ECM-B3M-C20602",200,"F60"],["ECM-B3M-C20604",400,"F60"],["ECM-B3M-C20804",400,"F80"],["ECM-B3M-C20807",750,"F80"],
-  ["ECM-B3M-E21310",1000,"F130"],["ECM-B3M-E21315",1500,"F130"],["ECM-B3M-E21320",2000,"F130"],["ECM-B3M-E21820",2000,"F180"],["ECM-B3M-E21830",3000,"F180"]
+  ["ECM-B3M-E21310",1000,"F130"],["ECM-B3M-E21315",1500,"F130"],["ECM-B3M-E21320",2000,"F130"],["ECM-B3M-E21820",2000,"F180"]
  ]
 };
+
+
+// ASDA-A3 catalog 2025-02-24 pp.23–26; ASDA-B3 UM 2025-01-08 §1.3.2 p.1-13.
+// Keep cable part numbers motor-based, not drive-based. Brake cable is a separate accessory.
+const HIGH_MOTORS=[
+ ["ECM-B3M-F21830",3000,"F180",220,"C5",[],["3023"]],
+ ["ECM-B3M-F21845",4500,"F180",220,"C5",["4523"],[]],
+ ["ECM-B3M-F21855",5500,"F180",220,"E6",[],[]],
+ ["ECM-B3M-F21875",7500,"F180",220,"E7",["7523"],[]],
+ ["ECM-B3M-F2221B",11000,"F220",220,"E7",["1B23"],[]],
+ ["ECM-B3M-F2221F",15000,"F220",220,"E8",["1F23"],[]],
+ ["ECM-B3M-L21830",3000,"F180",400,"C3",["3043"],["3043","4043","4543"]],
+ ["ECM-B3M-L21845",4500,"F180",400,"C4",["4543"],["4543"]],
+ ["ECM-B3M-L21855",5500,"F180",400,"E6",["5543"],["5543"]],
+ ["ECM-B3M-L21875",7500,"F180",400,"E6",["7543"],["7543","8043"]],
+ ["ECM-B3M-L2221B",11000,"F220",400,"E6",["1B43"],[]],
+ ["ECM-B3M-L2221F",15000,"F220",400,"E6",["1F43"],[]]
+];
+MOTORS.B3.push(...HIGH_MOTORS);
+MOTORS.B3.sort((a,b)=>a[1]-b[1]||a[0].localeCompare(b[0]));
+function driveVoltage(d){return d[0].endsWith("43")?400:220;}
+function highCable(m,L,flex,brake,enc,ds){
+ if(ds==="B3" && m[0]==="ECM-B3M-F21830") return [b3Power("B3",m,L,flex,brake),b3Encoder("B3",m,L,flex,enc)];
+ const xx=String(L).padStart(2,"0"), suffix=flex==="flex"?"-A":"-N";
+ const p="ACS3-CAPW"+m[4]+xx+powerCapacitySuffix(m[1])+suffix;
+ const e="ACS3-"+(enc==="abs"?"CAEAA1":"CAENA1")+xx+suffix;
+ const b="ACS3-CABRA1"+xx+suffix;
+ return [[p,"A3 카탈로그 "+(m[3]===400?"25–26":"23–24")+"쪽 직선형 기준"+(brake==="yes"?" · 별도 브레이크 케이블: "+b:"")],[e,"A3 카탈로그 "+(m[3]===400?"25–26":"23–24")+"쪽 직선형 기준"]];
+}
 
 // ASDA-B3 catalog p.21~22: Built-in Motor (connector type) is a B3-only option, frame F40~F80.
 const B3_BUILTIN_MOTORS=[
@@ -147,7 +184,7 @@ function activeMotors(){
 }
 function motorInfo(){return activeMotors().find(x=>x[0]===$("motor").value)}
 function refreshDrive(){
- $("drive").innerHTML=DRIVES[$("ds").value].map(x=>opt(x[0])).join("");
+ $("drive").innerHTML=DRIVES[$("ds").value].map(x=>opt(x[0],x[0]+(["A3","B3"].includes($("ds").value)?" · "+driveVoltage(x)+" V":""))).join("");
  calc();
 }
 function refreshMotor(){
@@ -157,11 +194,11 @@ function refreshMotor(){
  $("connTypeWrap").style.display=isB3?"block":"none";
  if(!isB3) $("connType").value="cable";
  const list=activeMotors();
- $("motor").innerHTML=list.map(x=>opt(x[0])).join("");
+ $("motor").innerHTML=list.map(x=>opt(x[0],x[0]+(x[3]?" · "+x[3]+" V":""))).join("");
  // 커넥터 타입 변경 시 기존 모터를 최대한 유지한다.
  // 동일 모델이 없으면 동일 정격 모터를 선택하고, 그것도 없으면 임의로 100 W로 되돌리지 않는다.
  let keep=list.find(x=>x[0]===prevModel);
- if(!keep && prevInfo) keep=list.find(x=>x[1]===prevInfo[1]);
+ if(!keep && prevInfo) keep=list.find(x=>x[1]===prevInfo[1] && (x[3]||220)===(prevInfo[3]||220));
  if(keep) $("motor").value=keep[0];
  else if(prevInfo && isB3){
    $("motor").innerHTML='<option value="">해당 커넥터 타입 지원 모터 없음</option>'+$("motor").innerHTML;
@@ -423,14 +460,15 @@ function calc(){
  if(!$("drive").value||!$("motor").value){
    if($("motor").value===""){
      $("status").innerHTML='<span class="warn">선택한 커넥터 타입에서 동일 정격 모터를 확인할 수 없습니다.</span>';
-     $("power").textContent="-"; $("encoder").textContent="-";
+     $("power").textContent="-"; $("encoder").textContent="-"; ["powerMeta","encoderMeta","dw","mw","grp","pconn","econn","basis"].forEach(id=>$(id).textContent="—");
    }
    return;
  }
  const d=driveInfo(),m=motorInfo(),ds=$("ds").value,ms=$("ms").value,L=+$("len").value,fl=$("flex").value,br=$("brake").value,en=$("encType").value,ct=$("connType").value;
- const dw=d[1],mw=m[1];
+ const dw=d[1],mw=m[1], high=HIGH_MOTORS.includes(m), voltage=driveVoltage(d), motorVoltage=m[3]||220, code=d[0].slice(-4);
  let state="warn",title="Delta 공식 조합 확인 필요",detail="";
- if(ds==="B2" && ms!=="B2"){
+ if(voltage!==motorVoltage){state="bad";title="전압 등급 불일치 - 조합 불가";detail="드라이브 "+voltage+" V / 모터 "+motorVoltage+" V";}
+ else if(ds==="B2" && ms!=="B2"){
   state="bad";title="엔코더 분해능 불일치 - 조합 불가";
   detail="B2 드라이브는 B2 모터 전용입니다. A2/A3/B3 모터는 엔코더 분해능 또는 세대가 맞지 않아 사용할 수 없습니다.";
  }
@@ -439,6 +477,11 @@ function calc(){
   detail="A2 드라이브와 A3/B3 모터는 엔코더 세대·분해능이 달라 사용할 수 없습니다.";
  }
  else if(dw<mw){state="bad";title="드라이브 용량 부족 - 조합 불가";detail=`모터 ${mw} W > 드라이브 ${dw} W`;}
+ else if(high){
+  const pairs=ds==="A3"?m[5]:ds==="B3"?m[6]:[];
+  if(pairs.includes(code)){state="ok";title="Delta 공식 지원 조합 - 사용 가능";detail="제조사 조합표에 기재된 드라이브와 모터";}
+  else {state="warn";title="Delta 공식 조합 확인 필요";detail="선택한 드라이브와 모터의 공식 조합을 확인하지 못했습니다. 케이블은 모터측 기준 참조품번입니다.";}
+ }
  else if(ds==="A3" && ms==="B3" && dw===mw){state="ok";title="Delta 공식 지원 조합 - 사용 가능";detail=`A3 매뉴얼 조합표에 동일 정격 B3 모터 기재`;}
  else if(ds==="B3" && ms==="B3" && dw===mw){state="ok";title="Delta 공식 지원 조합 - 사용 가능";detail=ct==="connector"?"B3 카탈로그 Built-in Motor 조합표 기준":"B3 매뉴얼 조합표 기준 동일 정격 B3 모터 조합";}
  else if(ds==="B3" && ms==="A3" && dw===mw && ["F40","F60","F80"].includes(m[2])){state="ok";title="Delta 공식 지원 조합 - 사용 가능";detail=`B3 매뉴얼의 ECM-A3 소형 모터 조합 지원`;}
@@ -454,8 +497,12 @@ function calc(){
  $("status").innerHTML=`<span class="${state}">${title}</span><br><span class="meta">${detail}</span>`;
 
  if(state==="bad"){
-  $("power").textContent="조합 불가";$("power").className="pn bad";$("powerMeta").textContent="상위 용량 드라이브를 선택하십시오.";
+  $("power").textContent="조합 불가";$("power").className="pn bad";$("powerMeta").textContent=detail;
   $("encoder").textContent="조합 불가";$("encoder").className="pn bad";$("encoderMeta").textContent="케이블 선택을 중지합니다.";
+ }else if(high && ["A3","B3"].includes(ds)){
+  const [p,e]=highCable(m,L,fl,br,en,ds);
+  $("power").textContent=p[0];$("power").className="pn "+state;$("powerMeta").textContent=p[1];
+  $("encoder").textContent=e[0];$("encoder").className="pn "+state;$("encoderMeta").textContent=e[1];
  }else if(ds==="A3"){
   const p=(ms==="B3" && ct==="connector")?b3BuiltInPower(m,L,fl,br):a3Power(ms,m,L,fl,br,dw);
   const e=(ms==="B3" && ct==="connector")?b3BuiltInEncoder(m,L,fl,en):a3Encoder(ms,m,L,fl,en);
@@ -479,13 +526,13 @@ function calc(){
   $("power").textContent="해당 시리즈 매뉴얼 DB 추가 필요";$("power").className="pn warn";$("powerMeta").textContent="선택한 드라이브 시리즈의 케이블 DB를 확인하십시오.";
   $("encoder").textContent="해당 시리즈 매뉴얼 DB 추가 필요";$("encoder").className="pn warn";$("encoderMeta").textContent="선택한 드라이브 시리즈의 케이블 DB를 확인하십시오.";
  }
- let c=connectorText(ms,m,ds);
+ let c=high && !(ds==="B3" && m[0]==="ECM-B3M-F21830")?["ACS3-CAPW"+m[4][0]+"000"+(br==="yes"?" + ACS3-CABRA000":""),"ACS3-CNENC200 + ACS3-CAENA000"]:connectorText(ms,m,ds);
  if(ms==="B3" && ct==="connector") c=["ACS3-AFPWSS00 / ACS3-ABPWSS00 계열","ACS3-CNENC200 + ACS3-AFEASA00 계열"];
- $("dw").textContent=`${d[0]} / ${dw} W`;
+ $("dw").textContent=`${d[0]} / ${dw} W / ${voltage} V`;
  $("mw").textContent=`${m[0]} / ${mw} W / ${m[2]}`;
  $("grp").textContent=(ms==="B3" && ct==="connector")?"B3 Built-in connector group":oldGroup(ms) && !["F40","F60","F80"].includes(m[2])?"ECMC(old-series) 동일 체결 그룹":ms==="B3"?"B3 cable motor connector group":"소형 공용 connector group";
- $("pconn").textContent=c[0];$("econn").textContent=c[1];
- $("basis").textContent=(ms==="B3" && ct==="connector")?"첨부 ASDA-B3 카탈로그 Built-in Motor 케이블/커넥터 표 및 Ordering Information · A3/B3 드라이브측 커넥터 공용 적용":ds==="A3"?"첨부 ASDA-A3 한글 매뉴얼 B-32~B-40":ds==="B3"?"첨부 ASDA-B3 영문 매뉴얼 Appendix B (B.1~B.5, B.18)":ds==="A2"?"ASDA-A2 User Manual Appendix A Accessories / Servo Drive-Motor-Cable combinations":ds==="B2"?"ASDA-B2 User Manual Appendix A Accessories / Servo Drive-Motor-Cable combinations":"공식 매뉴얼 DB";
+ $("pconn").textContent=state==="bad"?"—":c[0];$("econn").textContent=state==="bad"?"—":c[1];
+ $("basis").textContent=high && ds==="B3" && m[0]==="ECM-B3M-F21830"?"ASDA-B3 한글 매뉴얼 B-31":high?"ASDA-A3 카탈로그 (2025-02-24) pp.23–26; B3 영문 매뉴얼 §1.3.2 p.1-13 (400 V)":(ms==="B3" && ct==="connector")?"첨부 ASDA-B3 카탈로그 Built-in Motor 케이블/커넥터 표 및 Ordering Information · A3/B3 드라이브측 커넥터 공용 적용":ds==="A3"?"첨부 ASDA-A3 한글 매뉴얼 B-32~B-40":ds==="B3"?"첨부 ASDA-B3 영문 매뉴얼 Appendix B (B.1~B.5, B.18)":ds==="A2"?"ASDA-A2 User Manual Appendix A Accessories / Servo Drive-Motor-Cable combinations":ds==="B2"?"ASDA-B2 User Manual Appendix A Accessories / Servo Drive-Motor-Cable combinations":"공식 매뉴얼 DB";
 }
 
 $("ds").innerHTML=["A2","B2","A3","B3"].map(x=>opt(x)).join("");
@@ -501,5 +548,5 @@ $("connType").addEventListener("change",refreshMotor);
 </script>
 <script src="inovance.js"></script>
 <script src="inverter-data.js"></script><script src="inverter.js"></script><script src="replacement.js"></script>
-<script src="regen-data.js"></script><script src="regen.js"></script>
+<script src="regen-data.js?v=19"></script><script src="regen.js?v=19"></script>
 </body></html>

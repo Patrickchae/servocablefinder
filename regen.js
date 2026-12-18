@@ -12,7 +12,7 @@
   const grid=el('div','',host,'results');
   const a=el('div','',grid,'res'),b=el('div','',grid,'res');
   el('h3','내부 회생저항',a);el('div',ohm==null?'미내장':`${ohm} Ω / ${w} W`,a,'pn');el('p',`허용 평균 회생전력: ${fmt(pa,'W')}`,a,'meta');
-  el('h3','외부 회생저항',b);el('div',`최소 허용 저항 ${min} Ω`,b,'pn');
+  el('h3','외부 회생저항',b);el('div',min==null?"최소 허용 저항: 제조사 확인 필요":`최소 허용 저항 ${min} Ω`,b,'pn');
   el('p','제조사 고정 추천 Ω / W: 미지정 (운전조건에 따라 선정)',b,'meta');
   if(r.series==='B2'&&ohm!=null)el('p',`매뉴얼 권장 저항값: 내장 저항과 동일한 ${ohm} Ω. 외부 정격 W는 개별 선정.`,b,'meta');
   if(r.series==='A2'||r.series==='B2'){
