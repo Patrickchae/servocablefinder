@@ -41,23 +41,27 @@
   const kw = base => Number(base.slice(0,2)) * (base[2]==='C'?100:10)/1000;
   const motorNames = [...new Set(Object.values(combos).flat())];
   function getDriveCode(){return $('ivDrive').value.match(/^SV670[PN]([ST](?:\d{3}|\dR\d))I(?:-FS)?-INT$/)?.[1];}
-  function populateDrives(){
+  function populateDrives(clear=false){
     const previous=$('ivDrive').value;
-    $('ivDrive').innerHTML=drives.map(d=>`<option value="SV670${$('ivSeries').value}${d[0]}I-FS-INT">SV670${$('ivSeries').value}${d[0]}I-FS-INT</option>`).join('');
-    if([...$('ivDrive').options].some(o=>o.value===previous)) $('ivDrive').value=previous;
-    else $('ivDrive').value=`SV670${$('ivSeries').value}S018I-FS-INT`;
-    populateMotors();
+    const prefix=$('ivVoltage').value==='400'?'T':'S';
+    const options=drives.filter(d=>d[0].startsWith(prefix)).map(d=>`SV670${$('ivSeries').value}${d[0]}I-FS-INT`);
+    $('ivDrive').innerHTML=(clear===true?'<option value="">드라이브 모델 선택</option>':'')+options.map(v=>`<option value="${v}">${v}</option>`).join('');
+    if(clear===true) $('ivDrive').value='';
+    else if(options.includes(previous)) $('ivDrive').value=previous;
+    else $('ivDrive').value=options.find(v=>v.includes('S018I'))||options[0]||'';
+    populateMotors(clear===true);
   }
-  function populateMotors(){
+  function populateMotors(clear=false){
     const family=$('ivFamily').value;
     const previous=$('ivMotor').value;
-    const options=motorNames.filter(s=>s.startsWith(family+':')).map(s=>{
+    const suffix=$('ivVoltage').value==='400'?'D':'B';
+    const options=motorNames.filter(s=>s.startsWith(family+':')&&s.endsWith(suffix)).map(s=>{
       const base=s.split(':')[1];
-      // 0: no oil seal/no brake; 1: oil seal/no brake; 2: brake; 4: brake + oil seal
       return [0,1,2,4].map(opt=>`MS1${family}-${base}-A33${opt}R`);
     }).flat();
-    $('ivMotor').innerHTML=options.map(s=>`<option value="${s}">${s}</option>`).join('');
-    $('ivMotor').value=options.includes(previous)?previous:(options.find(x=>x==='MS1H3-18C15CB-A331R')||options[0]||'');
+    $('ivMotor').disabled=!options.length;
+    $('ivMotor').innerHTML=options.length?(clear===true?'<option value="">모터 모델 선택</option>':'')+options.map(s=>`<option value="${s}">${s}</option>`).join(''):'<option value="">해당 전압의 등록 모터 없음</option>';
+    $('ivMotor').value=clear===true?'':options.includes(previous)?previous:(options.find(x=>x==='MS1H3-18C15CB-A331R')||options[0]||'');
     calculate();
   }
   function calculate(){
@@ -70,6 +74,7 @@
       $('ivPair').textContent=`${drive} / ${model}`;
       $('ivSpec').textContent='-';$('ivBasis').textContent='SV670-INT 카탈로그 조합표 확인 필요';
     };
+    if(!drive || !model) return fail($('ivMotor').disabled?'선택 전압/시리즈의 등록 모터가 없습니다.':'드라이브와 모터 모델을 선택하십시오.');
     if(!match || !code) return fail('모델명 형식을 확인하십시오.');
     const [,family,base,option]=match, power=kw(base), brake=['2','4'].includes(option);
     if(!(combos[code]||[]).includes(`${family}:${base}`)) return fail('공식 조합표에 없는 드라이브·모터 조합입니다.');
@@ -100,6 +105,7 @@
     $('inovancePanel').style.display=iv?'block':'none';
     if(iv)calculate();
   });
+  $('ivVoltage').addEventListener('change',()=>populateDrives(true));
   $('ivSeries').addEventListener('change',populateDrives);
   $('ivFamily').addEventListener('change',populateMotors);
   ['ivDrive','ivMotor','ivLength','ivFlex','ivEncoderMode'].forEach(id=>$(id).addEventListener('change',calculate));

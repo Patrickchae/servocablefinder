@@ -6,7 +6,7 @@
   const host=$(out),model=$(id).value,r=db[model];
   host.replaceChildren();
   const el=(tag,text,parent=host,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
-  el('h2','회생저항 사양'); el('p',model,host,'note');
+  el('h2','회생저항 사양'); if(!model){el('p','드라이브 모델을 선택하십시오.',host,'note');return;} el('p',model,host,'note');
   if(!r){el('p','공식 사양 미등록 — 해당 모델 매뉴얼 확인 필요.',host,'warn');return;}
   const [ohm,w,pa,min]=r.row;
   const grid=el('div','',host,'results');
@@ -26,6 +26,6 @@
   el('p','※ 최소 허용 저항은 추천 저항이 아닙니다. 정격전력과 실제 처리전력을 구분하십시오. 전원 차단 및 DC BUS 방전 확인 후 해당 모델 배선도에 따라 설치하십시오. 외부 저항의 열·펄스 정격 및 보호장치 확인 필요.',host,'note');
  }
  function update(){render('drive','deltaRegen');render('ivDrive','ivRegen');}
- document.addEventListener('change',e=>{if(['drive','ds','ivDrive','ivSeries','brand'].includes(e.target.id))update();});
+ document.addEventListener('change',e=>{if(['drive','ds','deltaVoltage','ivDrive','ivSeries','ivVoltage','brand'].includes(e.target.id))update();});
  update();
 })();
